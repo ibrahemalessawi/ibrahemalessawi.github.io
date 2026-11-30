@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إبراهيم العيساوي للتصوير</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: RTL photo-first portfolio. Hero = text beside one large golden-hour frame, then a masonry gallery with a lightbox. */
+:root {
+  --bg: #f2f0ed;
+  --surface: #e7e3dd;
+  --fg: #1b1916;
+  --muted: #655f57;
+  --line: #d4cec5;
+  --accent: #94530a;
+  --on-accent: #ffffff;
+  --f-display: 'Reem Kufi', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --f-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131211; --surface: #1d1b19; --fg: #ece7e0; --muted: #a59d92;
+    --line: #2f2c28; --accent: #e3a857; --on-accent: #1a1209;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131211; --surface: #1d1b19; --fg: #ece7e0; --muted: #a59d92;
+  --line: #2f2c28; --accent: #e3a857; --on-accent: #1a1209;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  direction: rtl;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  padding-inline: 0;
+}
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; flex-wrap: wrap; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.nav { display: flex; gap: 1.25rem; font-size: 0.95rem; }
+.nav a { text-decoration: none; color: var(--muted); padding-block: 0.25rem; }
+.nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero { display: grid; gap: 1.75rem; align-items: center; padding-block: 1rem 3.5rem; }
+.hero-text { min-width: 0; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin: 0 0 0.5rem; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.7rem, 10vw, 5.6rem); line-height: 1.12; margin: 0 0 1rem; text-wrap: balance; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 34ch; margin: 0 0 1.75rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 2px; border: 1px solid var(--fg); text-decoration: none; cursor: pointer; background: transparent; color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { opacity: 0.88; }
+.meta { margin: 1.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.hero-img { margin: 0; position: relative; min-width: 0; }
+.hero-img .frame { aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--surface); }
+.hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero-img figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding-block: 2.5rem 5rem; }
+  .hero-img .frame { max-height: 720px; }
+}
+
+/* sections */
+section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.25; margin: 0; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+/* gallery */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.chip { font: inherit; font-size: 0.95rem; padding: 0.35rem 1rem; border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 2px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.grid { columns: 2; column-gap: 10px; }
+@media (min-width: 760px) { .grid { columns: 3; column-gap: 14px; } }
+.item { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; break-inside: avoid; position: relative; overflow: hidden; }
+@media (min-width: 760px) { .item { margin-bottom: 14px; } }
+.item img { display: block; width: 100%; height: auto; transition: transform 0.5s ease; }
+.item:hover img { transform: scale(1.03); }
+.item .tag { position: absolute; inset-inline: 0; bottom: 0; padding: 1.5rem 0.75rem 0.6rem; text-align: start; font-size: 0.85rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); opacity: 0; transition: opacity 0.25s; }
+.item:hover .tag, .item:focus-visible .tag { opacity: 1; }
+
+/* about + services */
+.about { display: grid; gap: 2rem; }
+.about p { margin: 0 0 1rem; max-width: 62ch; }
+.services { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.services li { padding-block: 1rem; border-top: 1px solid var(--line); }
+.services li:first-child { border-top: 0; padding-top: 0; }
+.services b { display: block; font-family: var(--f-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.15rem; }
+.services span { color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 860px) { .about { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+/* contact */
+.contact p { max-width: 52ch; margin: 0 0 1.5rem; color: var(--muted); }
+.phone { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.phone code { direction: ltr; font-family: var(--f-body); font-size: 1.05rem; letter-spacing: 0.04em; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.75rem; color: var(--muted); font-size: 0.9rem; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(8, 7, 6, 0.94); display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 3.5rem) max(10px, env(safe-area-inset-left, 0px)) calc(env(safe-area-inset-bottom, 0px) + 1rem) max(10px, env(safe-area-inset-right, 0px)); }
+.lb figure { margin: 0; min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.lb img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; display: block; }
+.lb figcaption { color: #cfc8bd; font-size: 0.9rem; text-align: center; max-width: 60ch; }
+.lb button { font: inherit; color: #fff; background: rgba(255, 255, 255, 0.12); border: 0; cursor: pointer; border-radius: 2px; }
+.lb button:hover { background: rgba(255, 255, 255, 0.22); }
+.lb .nav-btn { width: 2.6rem; height: 4rem; font-size: 1.8rem; flex: none; }
+.lb .close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); inset-inline-end: max(12px, env(safe-area-inset-right, 0px)); width: 2.6rem; height: 2.6rem; font-size: 1.6rem; }
+@media (max-width: 560px) { .lb .nav-btn { width: 2.1rem; height: 3.4rem; } }
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="brand" href="#top">إبراهيم العيساوي</a>
+  <nav class="nav" aria-label="التنقل">
+    <a href="#works">الأعمال</a>
+    <a href="#about">عن المصوّر</a>
+    <a href="#contact" id="navContact" hidden>احجز جلسة</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">مصوّر فوتوغرافي</p>
+        <h1>إبراهيم العيساوي</h1>
+        <p class="lead">بورتريه وجلسات تخرّج وصور خارجية بضوء الغروب الطبيعي.</p>
+        <div class="cta">
+          <a class="btn primary" href="#works">شاهد الأعمال</a>
+          <a class="btn" href="#contact" id="heroContact" hidden>احجز جلسة</a>
+        </div>
+        <p class="meta" id="meta"></p>
+      </div>
+      <figure class="hero-img">
+        <div class="frame"><img src="img/hero.jpg" width="1200" height="1600" alt="رجل بشماغ بني وأبيض ينظر إلى الكاميرا وقماش الشماغ ضبابي في المقدمة تحت سماء زرقاء" fetchpriority="high"></div>
+        <figcaption>بورتريه بالضوء الطبيعي</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>الأعمال</h2>
+        <p class="hint">اضغط على أي صورة لعرضها كاملة.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="تصفية الأعمال"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="sec-head"><h2>عن المصوّر</h2></div>
+        <p>أنا إبراهيم العيساوي، مصوّر. أعمل بالضوء الطبيعي، وأفضّل ساعة الغروب لأن لونها يخدم الوجه والقماش والمكان معاً.</p>
+        <p>أصوّر جلسات التخرج والبورتريه وجلسات الخيل ولقطات الحياة اليومية، وأركّز على تفاصيل قريبة وخلفيات ضبابية تُبقي النظر على صاحب الصورة.</p>
+      </div>
+      <ul class="services">
+        <li><b>جلسات التخرج</b><span>الروب والوشاح والورد في الحدائق، من اللقطة الواسعة إلى التفاصيل القريبة.</span></li>
+        <li><b>بورتريه</b><span>صور خارجية عند الغروب، وقوفاً أو مشياً، قرب النخيل والنهر.</span></li>
+        <li><b>لايف ستايل</b><span>لقطات داخل الأماكن بإضاءة ناعمة، وجلسات مع الخيل بضوء خلفي دافئ عند الغروب.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2>احجز جلستك</h2></div>
+      <p>راسلني بنوع الجلسة والتاريخ والمكان الذي تفكر فيه، وأرد عليك بالتفاصيل.</p>
+      <div class="cta" id="contactLinks"></div>
+      <div class="phone" id="phoneRow" hidden>
+        <code id="phoneText"></code>
+        <button class="btn" type="button" id="copyPhone">نسخ الرقم</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 إبراهيم العيساوي. جميع الحقوق محفوظة.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+  <button class="close" id="lbClose" type="button" aria-label="إغلاق">×</button>
+  <button class="nav-btn" id="lbPrev" type="button" aria-label="الصورة السابقة">›</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="nav-btn" id="lbNext" type="button" aria-label="الصورة التالية">‹</button>
+</div>
+
+<script>
+(function () {
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+
+  // بيانات التواصل: عبّئها لتظهر أزرار الحجز في الموقع.
+  // whatsapp: الرقم بصيغة دولية بدون + مثل 9647XXXXXXXXX ، instagram: اسم الحساب
+  var CONTACT = { whatsapp: '9647830858565', instagram: 'ibrahem.alessawi', phone: '+9647830858565' };
+
+  var CATS = [
+    { id: 'all', label: 'الكل' },
+    { id: 'grad', label: 'التخرج' },
+    { id: 'life', label: 'لايف ستايل' },
+    { id: 'portrait', label: 'بورتريه' }
+  ];
+  var WORKS = [
+    { f: 'horse-2', c: 'life', w: 1067, h: 1600, alt: 'رجل بثوب أبيض يلامس جبهة حصان عند الغروب والشمس خلفهما' },
+    { f: 'grad-1', c: 'grad', w: 1067, h: 1600, alt: 'خريجة بقبعة التخرج وحجاب أبيض بين أزهار الجهنمية الوردية وباقة ورد برتقالية' },
+    { f: 'life-1', c: 'life', w: 1143, h: 1600, alt: 'امرأة بقميص جينز فاتح تحمل باقة ورد أزرق على درج أمام مرآة' },
+    { f: 'men-3', c: 'portrait', w: 1067, h: 1600, alt: 'شاب مبتسم بقميص أزرق عند النهر وقت الغروب مع عمود إنارة' },
+    { f: 'grad-4', c: 'grad', w: 1600, h: 1067, alt: 'خريجة بالروب الأسود تحمل قبعتها وسط حديقة خضراء' },
+    { f: 'horse-1', c: 'life', w: 1067, h: 1600, alt: 'بورتريه قريب لرجل بثوب أبيض يستند إلى رأس حصان بني وأبيض' },
+    { f: 'life-3', c: 'life', w: 1600, h: 800, alt: 'امرأة تحمل كعكة بيضاء مزيّنة أمام جدارية بارزة' },
+    { f: 'men-2', c: 'portrait', w: 1067, h: 1600, alt: 'شاب بقميص أزرق يمشي ونباتات ضبابية في مقدمة الصورة' },
+    { f: 'grad-2', c: 'grad', w: 1281, h: 1600, alt: 'لقطة قريبة لخريجة من خلف أزهار وردية ضبابية' },
+    { f: 'horse-3', c: 'life', w: 1067, h: 1600, alt: 'رجل بثوب أبيض يمسك لجام حصان مزيّن في ضوء الغروب' },
+    { f: 'life-2', c: 'life', w: 1148, h: 1600, alt: 'امرأة بباقة ورد تظهر من خلال إطار قوسي أزرق' },
+    { f: 'grad-3', c: 'grad', w: 1067, h: 1600, alt: 'خريجة تمسك شرّابة القبعة وباقة ورد برتقالية في ضوء الشمس بين الأشجار' },
+    { f: 'men-1', c: 'portrait', w: 1067, h: 1600, alt: 'شاب بقميص أزرق يمشي بين صف من النخيل على الرصيف' },
+    { f: 'life-4', c: 'life', w: 1087, h: 1600, alt: 'امرأة بباقة ورد أزرق، وخلفها مرآة بإطار خشبي ولوحة خط عربي' },
+    { f: 'grad-5', c: 'grad', w: 1067, h: 1600, alt: 'خريجة بوشاح عنابي تحمل ورداً برتقالياً وأزهار الشمس ضبابية في المقدمة' },
+    { f: 'grad-6', c: 'grad', w: 1067, h: 1600, alt: 'خريجة بوشاح أحمر تلتفت نحو الكاميرا والأشجار خلفها ضبابية' },
+    { f: 'grad-7', c: 'grad', w: 1200, h: 1600, alt: 'خريج بروب أزرق وقبعة بشرّابة ذهبية من الخلف ينظر إلى واجهة مبنى جامعي بزاوية منخفضة' },
+    { f: 'grad-8', c: 'grad', w: 944, h: 1600, alt: 'خريج بروب أزرق ووشاح أبيض يمشي مبتسماً في ردهة بزخارف إسلامية تحت أشرطة ملوّنة' },
+    { f: 'grad-9', c: 'grad', w: 1082, h: 1600, alt: 'خريج بوشاح أبيض يستند إلى حاجز خشبي داخل قوس برتقالي وبجانبه باب خشبي' },
+    { f: 'grad-10', c: 'grad', w: 1200, h: 1600, alt: 'خريج ببدلة سوداء ورباط عنق ذهبي يقف مبتسماً بين رفوف مكتبة' },
+    { f: 'grad-11', c: 'grad', w: 1093, h: 1600, alt: 'خريج ببدلة داكنة يبتسم وهو يقلّب كتاباً بين رفوف مكتبة' }
+  ];
+  var nf = new Intl.NumberFormat('ar-IQ');
+  var catLabel = {};
+  CATS.forEach(function (c) { catLabel[c.id] = c.label; });
+
+  document.getElementById('meta').textContent = nf.format(WORKS.length) + ' صورة مختارة في ' + nf.format(CATS.length - 1) + ' أقسام';
+
+  var grid = document.getElementById('grid');
+  var chips = document.getElementById('chips');
+
+  WORKS.forEach(function (w, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'item';
+    b.dataset.i = i;
+    b.dataset.c = w.c;
+    b.setAttribute('aria-label', 'عرض الصورة: ' + w.alt);
+    var img = document.createElement('img');
+    img.src = 'img/' + w.f + '.jpg';
+    img.alt = w.alt;
+    img.width = w.w;
+    img.height = w.h;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    var tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = catLabel[w.c];
+    b.appendChild(img);
+    b.appendChild(tag);
+    grid.appendChild(b);
+  });
+
+  CATS.forEach(function (c, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = c.label;
+    b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      chips.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      grid.querySelectorAll('.item').forEach(function (it) {
+        it.hidden = !(c.id === 'all' || it.dataset.c === c.id);
+      });
+    });
+    chips.appendChild(b);
+  });
+
+  // lightbox
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var vis = [], cur = 0, lastFocus = null;
+
+  function show() {
+    var w = WORKS[+vis[cur].dataset.i];
+    lbImg.src = 'img/' + w.f + '.jpg';
+    lbImg.alt = w.alt;
+    lbCap.textContent = catLabel[w.c] + ' · ' + nf.format(cur + 1) + ' / ' + nf.format(vis.length);
+  }
+  function openLb(el) {
+    vis = Array.prototype.slice.call(grid.querySelectorAll('.item:not([hidden])'));
+    cur = vis.indexOf(el);
+    lastFocus = el;
+    show();
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLb() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { cur = (cur + d + vis.length) % vis.length; show(); }
+
+  grid.addEventListener('click', function (e) {
+    var it = e.target.closest('.item');
+    if (it) openLb(it);
+  });
+  lbClose.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function () { step(-1); });
+  lbNext.addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') step(1);
+    else if (e.key === 'ArrowRight') step(-1);
+    else if (e.key === 'Tab') {
+      var order = [lbPrev, lbNext, lbClose];
+      var i = order.indexOf(document.activeElement);
+      e.preventDefault();
+      i = (i + (e.shiftKey ? -1 : 1) + order.length) % order.length;
+      order[i].focus();
+    }
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if (dx < -50) step(1);
+    else if (dx > 50) step(-1);
+  }, { passive: true });
+
+  // contact: only shown when details are filled in above
+  var links = document.getElementById('contactLinks');
+  function addLink(label, href, primary) {
+    var a = document.createElement('a');
+    a.className = 'btn' + (primary ? ' primary' : '');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = label;
+    links.appendChild(a);
+  }
+  var any = false;
+  if (CONTACT.whatsapp) { addLink('واتساب', 'https://wa.me/' + CONTACT.whatsapp.replace(/\D/g, ''), true); any = true; }
+  if (CONTACT.instagram) { addLink('إنستغرام', 'https://instagram.com/' + CONTACT.instagram.replace(/^@/, ''), !any); any = true; }
+  if (CONTACT.phone) {
+    document.getElementById('phoneText').textContent = CONTACT.phone;
+    document.getElementById('phoneRow').hidden = false;
+    document.getElementById('copyPhone').addEventListener('click', function () {
+      var btn = this;
+      function done() { btn.textContent = 'تم النسخ'; setTimeout(function () { btn.textContent = 'نسخ الرقم'; }, 1800); }
+      try {
+        navigator.clipboard.writeText(CONTACT.phone).then(done, function () {
+          var r = document.createRange();
+          r.selectNodeContents(document.getElementById('phoneText'));
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        });
+      } catch (err) {}
+    });
+    any = true;
+  }
+  if (any) {
+    document.getElementById('contact').hidden = false;
+    document.getElementById('navContact').hidden = false;
+    document.getElementById('heroContact').hidden = false;
+  }
+})();
+</script>
+
+</body>
+</html>
